@@ -9,9 +9,29 @@ import { LobbyView } from './components/LobbyView';
 import { PartyGameView } from './components/PartyGameView';
 import { ClassicGameView } from './components/ClassicGameView';
 import { PodiumView } from './components/PodiumView';
-import { ReactionsOverlay } from './components/ReactionsOverlay';
+import { DailyChallengeView } from './components/DailyChallengeView';
 import { CityBackground } from './components/CityBackground';
 import { saveAvatar } from './utils/avatar';
+
+function getTodayUtcKey() {
+  const now = new Date();
+  const y = now.getUTCFullYear();
+  const m = String(now.getUTCMonth() + 1).padStart(2, '0');
+  const d = String(now.getUTCDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+
+function loadTodayDailyResult() {
+  try {
+    const raw = localStorage.getItem('mineceraft_daily_result');
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (parsed?.dateKey === getTodayUtcKey()) return parsed;
+    return null;
+  } catch {
+    return null;
+  }
+}
 
 export default function App() {
   const [lang, setLang] = useState(() => {
@@ -26,13 +46,13 @@ export default function App() {
   const [myId, setMyId] = useState(socket.id || '');
   const [catalog, setCatalog] = useState({ categories: [] });
   const [room, setRoom] = useState(null);
+  const [inDaily, setInDaily] = useState(false);
+  const [dailyCompletedToday, setDailyCompletedToday] = useState(() => loadTodayDailyResult());
   const [errorMsg, setErrorMsg] = useState('');
   const [clockOffset, setClockOffset] = useState(0);
-  const [reactions, setReactions] = useState([]);
 
   const t = UI_TEXT[lang] || UI_TEXT.es;
 
-  // Keep <html lang> in sync
   useEffect(() => {
     document.documentElement.lang = lang;
   }, [lang]);
@@ -61,23 +81,16 @@ export default function App() {
     const onCatalog = (data) => setCatalog(data);
     const onRoomState = (nextRoom) => {
       setRoom(nextRoom);
+      setInDaily(false);
       setErrorMsg('');
       if (nextRoom?.serverNow) {
         setClockOffset(nextRoom.serverNow - Date.now());
       }
     };
-    const onReaction = (ev) => {
-      const enriched = { ...ev, left: 12 + Math.random() * 76 };
-      setReactions((prev) => [...prev.slice(-14), enriched]);
-      setTimeout(() => {
-        setReactions((prev) => prev.filter((item) => item.id !== enriched.id));
-      }, 2600);
-    };
 
     socket.on('connect', onConnect);
     socket.on('catalog:data', onCatalog);
     socket.on('room:state', onRoomState);
-    socket.on('room:reaction', onReaction);
 
     if (socket.connected) setMyId(socket.id);
 
@@ -85,7 +98,6 @@ export default function App() {
       socket.off('connect', onConnect);
       socket.off('catalog:data', onCatalog);
       socket.off('room:state', onRoomState);
-      socket.off('room:reaction', onReaction);
     };
   }, []);
 
@@ -117,6 +129,7 @@ export default function App() {
         if (res?.ok && res.code) {
           const url = new URL(window.location.href);
           url.searchParams.set('room', res.code);
+          url.searchParams.delete('mode');
           window.history.pushState({ inRoom: true, code: res.code }, '', url);
         }
       });
@@ -134,6 +147,7 @@ export default function App() {
         } else {
           const url = new URL(window.location.href);
           url.searchParams.set('room', res.code);
+          url.searchParams.delete('mode');
           window.history.pushState({ inRoom: true, code: res.code }, '', url);
         }
       });
@@ -141,13 +155,31 @@ export default function App() {
     [lang, t]
   );
 
+  const handleStartDaily = useCallback(() => {
+    setErrorMsg('');
+    setInDaily(true);
+    const url = new URL(window.location.href);
+    url.searchParams.delete('room');
+    url.searchParams.set('mode', 'daily');
+    window.history.pushState({ inDaily: true }, '', url);
+  }, []);
+
+  const handleCompleteDaily = useCallback((summary) => {
+    setDailyCompletedToday(summary);
+    try {
+      localStorage.setItem('mineceraft_daily_result', JSON.stringify(summary));
+    } catch {}
+  }, []);
+
   const handleLeaveRoom = useCallback(() => {
     sound.playClick();
     socket.emit('room:leave');
     setRoom(null);
+    setInDaily(false);
     setErrorMsg('');
     const url = new URL(window.location.href);
     url.searchParams.delete('room');
+    url.searchParams.delete('mode');
     window.history.pushState({ inRoom: false }, '', url);
   }, []);
 
@@ -157,15 +189,19 @@ export default function App() {
       socket.emit('room:leave');
       setRoom(null);
     }
+    if (inDaily) {
+      setInDaily(false);
+    }
     setErrorMsg('');
     const url = new URL(window.location.href);
-    if (url.searchParams.has('room')) {
+    if (url.searchParams.has('room') || url.searchParams.has('mode')) {
       url.searchParams.delete('room');
+      url.searchParams.delete('mode');
       window.history.pushState({ inRoom: false }, '', url);
     }
-  }, [room]);
+  }, [room, inDaily]);
 
-  // Support browser Back button returning smoothly from a room to Home
+  // Support browser Back button returning smoothly from room or Daily Challenge to Home
   useEffect(() => {
     const onPopState = () => {
       const params = new URLSearchParams(window.location.search);
@@ -174,10 +210,13 @@ export default function App() {
         setRoom(null);
         setErrorMsg('');
       }
+      if (params.get('mode') !== 'daily' && inDaily) {
+        setInDaily(false);
+      }
     };
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
-  }, [room]);
+  }, [room, inDaily]);
 
   const handleUpdateAvatar = useCallback((nextAvatar) => {
     saveAvatar(nextAvatar);
@@ -200,13 +239,27 @@ export default function App() {
         onGoHome={handleGoHome}
       />
 
-      {!room && (
+      {!room && !inDaily && (
         <HomeView
           t={t}
           lang={lang}
           onCreateRoom={handleCreateRoom}
           onJoinRoom={handleJoinRoom}
+          onStartDaily={handleStartDaily}
+          dailyCompletedToday={dailyCompletedToday}
           errorMsg={errorMsg}
+        />
+      )}
+
+      {!room && inDaily && (
+        <DailyChallengeView
+          t={t}
+          lang={lang}
+          categories={catalog.categories}
+          muted={muted}
+          initialCompletedSummary={dailyCompletedToday}
+          onCompleteDaily={handleCompleteDaily}
+          onExit={handleGoHome}
         />
       )}
 
@@ -264,13 +317,6 @@ export default function App() {
           myId={myId}
           onPlayAgain={() => socket.emit('game:start')}
           onBackToLobby={() => socket.emit('game:returnToLobby')}
-        />
-      )}
-
-      {room && (
-        <ReactionsOverlay
-          reactions={reactions}
-          onSendReaction={(emoji) => socket.emit('room:reaction', emoji)}
         />
       )}
     </div>

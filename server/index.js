@@ -7,6 +7,15 @@ const { Server } = require('socket.io');
 const { Readable } = require('stream');
 const { GameManager } = require('./gameManager');
 const { getClipUrlByToken } = require('./services/audioPreview');
+const {
+  getDailyInfo,
+  startDailySession,
+  submitDailyAnswer,
+  nextDailyQuestion,
+  computeGaussianStats,
+  getTodayDateKey,
+  getNextResetTimestamp,
+} = require('./services/dailyChallenge');
 
 const PORT = process.env.PORT || 3001;
 
@@ -30,6 +39,43 @@ app.get('/api/health', (_req, res) => {
 
 app.get('/api/catalog', (_req, res) => {
   res.json(gameManager.getCatalog());
+});
+
+// Daily Challenge (1-Player) & Anonymous Global Gaussian Curve API
+app.get('/api/daily/info', (_req, res) => {
+  res.json(getDailyInfo());
+});
+
+app.post('/api/daily/start', async (req, res) => {
+  try {
+    const data = await startDailySession({ isPractice: Boolean(req.body?.isPractice) });
+    res.json(data);
+  } catch {
+    res.status(500).json({ error: 'DAILY_START_FAILED' });
+  }
+});
+
+app.post('/api/daily/answer', (req, res) => {
+  const { sessionId, optionIndex } = req.body || {};
+  const result = submitDailyAnswer(sessionId, optionIndex);
+  if (result.error) return res.status(400).json(result);
+  return res.json(result);
+});
+
+app.post('/api/daily/next', (req, res) => {
+  const { sessionId } = req.body || {};
+  const result = nextDailyQuestion(sessionId);
+  if (result.error) return res.status(400).json(result);
+  return res.json(result);
+});
+
+app.get('/api/daily/stats', (req, res) => {
+  const dateKey = typeof req.query.date === 'string' && req.query.date ? req.query.date : getTodayDateKey();
+  const score = req.query.score !== undefined ? Number(req.query.score) : null;
+  res.json({
+    ...computeGaussianStats(dateKey, Number.isFinite(score) ? score : null),
+    nextResetAt: getNextResetTimestamp(),
+  });
 });
 
 // Ephemeral anti-cheat proxy for official 30s song previews

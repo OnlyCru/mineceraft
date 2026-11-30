@@ -47,11 +47,11 @@ export function CityBackground() {
         </g>
       </svg>
 
-      {/* Panoramic Illustrated 9-Category City Skyline */}
+      {/* Panoramic Illustrated 9-Category City Skyline (never vertically cropped on 2K/4K) */}
       <svg
         className="city-skyline-svg"
         viewBox="0 0 1600 440"
-        preserveAspectRatio="xMidYMax slice"
+        preserveAspectRatio="xMidYMax meet"
       >
         <defs>
           <linearGradient id="cinema-beam" x1="0%" y1="100%" x2="0%" y2="0%">
@@ -64,12 +64,20 @@ export function CityBackground() {
           </linearGradient>
         </defs>
 
-        {/* Distant rolling hills & soft background towers for architectural depth */}
+        {/* Full-bleed hills & flanking skyline extending beyond 0..1600 for 2K/4K/ultrawide */}
         <path
-          d="M0 370 Q240 285 480 340 T980 330 T1600 355 V440 H0 Z"
+          d="M-1200 365 Q-860 300 -520 345 T0 365 Q240 285 480 340 T980 330 T1600 355 Q1900 295 2220 348 T2800 365 V440 H-1200 Z"
           className="city-hill-far"
         />
         <g className="city-silhouette-far">
+          {/* Left flanking silhouettes for wide monitors */}
+          <rect x="-560" y="210" width="76" height="190" rx="10" />
+          <rect x="-460" y="175" width="68" height="225" rx="10" />
+          <rect x="-365" y="230" width="84" height="170" rx="10" />
+          <rect x="-255" y="185" width="72" height="215" rx="10" />
+          <rect x="-155" y="215" width="70" height="185" rx="10" />
+          <rect x="-65" y="245" width="62" height="155" rx="8" />
+          {/* Core skyline silhouettes */}
           <rect x="75" y="210" width="54" height="190" rx="8" />
           <rect x="270" y="190" width="66" height="210" rx="8" />
           <rect x="545" y="165" width="58" height="235" rx="8" />
@@ -77,6 +85,13 @@ export function CityBackground() {
           <rect x="945" y="178" width="64" height="222" rx="8" />
           <rect x="1150" y="162" width="58" height="238" rx="8" />
           <rect x="1365" y="195" width="68" height="205" rx="8" />
+          {/* Right flanking silhouettes for wide monitors */}
+          <rect x="1605" y="232" width="66" height="168" rx="8" />
+          <rect x="1695" y="190" width="74" height="210" rx="10" />
+          <rect x="1792" y="220" width="78" height="180" rx="10" />
+          <rect x="1895" y="175" width="68" height="225" rx="10" />
+          <rect x="1988" y="215" width="82" height="185" rx="10" />
+          <rect x="2092" y="238" width="72" height="162" rx="10" />
         </g>
 
         {/* Cinema searchlight beams sweeping behind buildings */}
@@ -272,8 +287,11 @@ export function CityBackground() {
           </g>
         </g>
 
-        {/* Parkland trees & city ground promenade uniting the skyline */}
+        {/* Parkland trees & city ground promenade uniting the skyline across ultrawide viewports */}
         <g className="city-trees">
+          <circle cx="-390" cy="378" r="18" fill="#58CC02" />
+          <circle cx="-210" cy="376" r="16" fill="#4ADE80" />
+          <circle cx="-35" cy="378" r="18" fill="#58CC02" />
           <circle cx="196" cy="376" r="18" fill="#58CC02" />
           <circle cx="352" cy="378" r="16" fill="#4ADE80" />
           <circle cx="556" cy="374" r="19" fill="#58CC02" />
@@ -282,8 +300,11 @@ export function CityBackground() {
           <circle cx="1024" cy="376" r="18" fill="#4ADE80" />
           <circle cx="1148" cy="374" r="19" fill="#58CC02" />
           <circle cx="1310" cy="378" r="17" fill="#4ADE80" />
+          <circle cx="1635" cy="376" r="18" fill="#58CC02" />
+          <circle cx="1820" cy="378" r="16" fill="#4ADE80" />
+          <circle cx="2010" cy="376" r="18" fill="#58CC02" />
         </g>
-        <rect x="0" y="388" width="1600" height="52" className="city-ground" />
+        <rect x="-1200" y="388" width="4000" height="54" className="city-ground" />
       </svg>
 
       {/* Soft atmospheric scrim so UI cards always read crisply */}

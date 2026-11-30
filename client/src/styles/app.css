@@ -110,7 +110,7 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  padding-bottom: 84px;
+  padding-bottom: 36px;
 }
 
 .app-shell > :not(.city-bg-root) {
@@ -2321,8 +2321,9 @@ dialog::backdrop {
   right: 0;
   bottom: 0;
   width: 100%;
-  height: min(46vh, 390px);
+  height: clamp(200px, 38vh, 450px);
   display: block;
+  overflow: visible;
 }
 
 .city-hill-far {
@@ -2945,6 +2946,373 @@ dialog.avatar-dialog {
   cursor: pointer;
 }
 
+/* ============ Home Daily Challenge Banner & Daily Arena ============ */
+.home-wrapper {
+  width: 100%;
+  max-width: 1140px;
+  margin: 22px auto;
+  padding: 0 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.home-wrapper .home-layout {
+  margin: 0;
+  padding: 0;
+  max-width: none;
+}
+
+.daily-home-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 18px 24px;
+  border-color: light-dark(#38bdf8, #1e4b66);
+  background: light-dark(
+    linear-gradient(135deg, rgba(255, 255, 255, 0.96), rgba(224, 244, 255, 0.95)),
+    linear-gradient(135deg, rgba(13, 25, 36, 0.95), rgba(19, 39, 54, 0.94))
+  );
+  flex-wrap: wrap;
+}
+
+.daily-banner-left {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex: 1;
+  min-width: 260px;
+}
+
+.daily-banner-icon {
+  padding: 8px 10px;
+  border-radius: var(--radius-md);
+  background: #0a1420;
+  border: 2px solid #1e3a52;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.daily-banner-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.daily-banner-tags {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.daily-mode-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  background: var(--duo-sky);
+  color: #ffffff;
+}
+
+.daily-done-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 900;
+  background: var(--duo-green-soft);
+  border: 1.5px solid var(--duo-green);
+  color: var(--text-main);
+}
+
+.daily-banner-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.38rem;
+}
+
+.daily-banner-desc {
+  margin: 0;
+  font-size: 0.93rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+.daily-banner-cta {
+  flex-shrink: 0;
+}
+
+.daily-layout {
+  width: 100%;
+  max-width: 860px;
+  margin: 22px auto;
+  padding: 0 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.daily-loading-card {
+  text-align: center;
+  padding: 42px 24px;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+}
+
+.daily-hud {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.daily-progress-dots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.daily-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--border-color);
+  transition: transform 0.15s ease, background-color 0.2s ease;
+}
+
+.daily-dot.dot-ok {
+  background: var(--duo-green);
+}
+
+.daily-dot.dot-bad {
+  background: var(--duo-red);
+}
+
+.daily-dot.dot-now {
+  background: var(--duo-sky);
+  transform: scale(1.3);
+  box-shadow: 0 0 0 3px var(--duo-sky-soft);
+}
+
+.hud-score-pill {
+  border-color: var(--duo-amber);
+  background: var(--duo-amber-soft);
+}
+
+/* ============ Gaussian Global Bell Curve Results ============ */
+.daily-results-card {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  text-align: center;
+}
+
+.daily-results-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.daily-date-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--duo-sky-soft);
+  border: 2px solid var(--duo-sky);
+  font-size: 0.8rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.daily-results-title {
+  margin: 4px 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+}
+
+.daily-anon-note {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.gauss-panel {
+  background: radial-gradient(circle at 50% 0%, #102334 0%, #071018 75%);
+  border: 2px solid #1e3a52;
+  border-bottom: 5px solid #04090e;
+  border-radius: var(--radius-lg);
+  padding: 22px 24px 20px;
+  color: #f8fafc;
+  text-align: left;
+  box-shadow: inset 0 0 40px rgba(56, 189, 248, 0.08);
+}
+
+.gauss-score-header {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 4px;
+}
+
+.gauss-big-score {
+  font-family: ui-monospace, 'Fredoka', SFMono-Regular, Menlo, monospace;
+  font-size: clamp(2.4rem, 5vw, 3.6rem);
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  color: #f8fafc;
+  line-height: 1;
+  text-shadow: 0 0 18px rgba(248, 250, 252, 0.25);
+}
+
+.gauss-delta-col {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.gauss-delta {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #4ce0f5;
+}
+
+.gauss-delta.neg {
+  color: #fb7185;
+}
+
+.gauss-delta-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #94a3b8;
+}
+
+.gauss-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.gauss-percentile-banner {
+  margin-top: 10px;
+  font-family: ui-monospace, 'Fredoka', SFMono-Regular, Menlo, monospace;
+  font-size: clamp(0.95rem, 2vw, 1.18rem);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #4ce0f5;
+  text-shadow: 0 0 12px rgba(76, 224, 245, 0.35);
+}
+
+.gauss-percentile-banner strong {
+  color: #ffffff;
+}
+
+.daily-result-strip {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.daily-sq {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: #ffffff;
+}
+
+.daily-sq.ok {
+  background: var(--duo-green);
+  box-shadow: 0 3px 0 var(--duo-green-lip);
+}
+
+.daily-sq.bad {
+  background: var(--duo-red);
+  box-shadow: 0 3px 0 var(--duo-red-lip);
+}
+
+.daily-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.daily-stat-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 14px 12px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface-alt);
+  border: 2px solid var(--border-color);
+  color: var(--duo-sky);
+}
+
+.daily-stat-label {
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.daily-stat-box strong {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  color: var(--text-main);
+}
+
+.daily-next-timer {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--bg-surface-alt);
+  border: 2px solid var(--border-color);
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--text-muted);
+  margin: 0 auto;
+}
+
+.daily-next-timer strong {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: var(--text-main);
+}
+
+.daily-result-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
 /* ============ Responsive ============ */
 @media (max-width: 960px) {
   .home-layout,
@@ -2972,8 +3340,12 @@ dialog.avatar-dialog {
   .mode-cards,
   .options-grid,
   .form-two-col,
-  .custom-options-grid {
+  .custom-options-grid,
+  .daily-stat-grid {
     grid-template-columns: 1fr;
+  }
+  .daily-banner-cta {
+    width: 100%;
   }
   .hide-xs {
     display: none;
