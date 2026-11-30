@@ -1,0 +1,21 @@
+{
+  "name": "mineceraft-trivia",
+  "version": "1.0.0",
+  "description": "mineceraft — Multiplayer online trivia game with Party & Classic modes, customizable decks, avatars, and song clips",
+  "main": "server/index.js",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "server": "node server/index.js",
+    "client": "npm --prefix client run dev",
+    "build": "npm --prefix client run build",
+    "render-build": "npm install && npm --prefix client install --include=dev && npm run build"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^5.1.0",
+    "socket.io": "^4.8.1"
+  }
+}
