@@ -115,6 +115,7 @@ const CATEGORIES = [
       { id: 'rock_pop', names: { es: 'Rock & Pop', en: 'Rock & Pop', pt: 'Rock & Pop' } },
       { id: 'urbano_latino', names: { es: 'Urbano & Latino', en: 'Urban & Latin', pt: 'Urbano & Latino' } },
       { id: 'bandas_sonoras', names: { es: 'Bandas Sonoras', en: 'Soundtracks', pt: 'Trilhas Sonoras' } },
+      { id: 'clasicos_60_70', names: { es: 'Clásicos 60s & 70s', en: '60s & 70s Classics', pt: 'Clássicos 60s & 70s' } },
       { id: 'clasicos_80_90', names: { es: 'Clásicos 80s & 90s', en: '80s & 90s Classics', pt: 'Clássicos 80s & 90s' } },
       { id: 'pop_2000s', names: { es: 'Hits 2000s–2020s', en: '2000s–2020s Hits', pt: 'Hits 2000s–2020s' } },
     ],

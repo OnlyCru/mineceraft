@@ -248,6 +248,44 @@ body {
   border-bottom-width: 2px;
 }
 
+.topbar-volume-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 40px;
+  padding: 0 11px 0 8px;
+  border-radius: var(--radius-sm);
+  border: 2px solid var(--border-color);
+  border-bottom-width: 4px;
+  background: var(--bg-surface-alt);
+  color: var(--text-main);
+}
+
+.topbar-vol-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  padding: 2px;
+}
+
+.topbar-vol-slider {
+  width: 78px;
+  accent-color: var(--duo-sky);
+  cursor: pointer;
+}
+
+.topbar-vol-pct {
+  font-size: 0.76rem;
+  font-weight: 900;
+  color: var(--text-muted);
+  min-width: 32px;
+  text-align: right;
+}
+
 /* ============ Duolingo 3D Cards & Buttons ============ */
 .duo-card {
   background: color-mix(in srgb, var(--bg-surface) 93%, transparent);

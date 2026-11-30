@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Volume2, VolumeX, Sun, Moon, Copy, Check, LogOut, Globe } from 'lucide-react';
+import { Volume2, Volume1, VolumeX, Sun, Moon, Copy, Check, LogOut, Globe } from 'lucide-react';
 import { LANGUAGES } from '../i18n/translations';
 import { CategoryMascot } from './Mascots';
 
@@ -8,6 +8,8 @@ export function TopBar({
   lang,
   onChangeLang,
   muted,
+  volume = 0.35,
+  onChangeVolume,
   onToggleMute,
   onToggleTheme,
   roomCode,
@@ -74,15 +76,35 @@ export function TopBar({
           </select>
         </label>
 
-        <button
-          type="button"
-          className="icon-pill-btn"
-          onClick={onToggleMute}
-          title={muted ? t.unmuteSound : t.muteSound}
-          aria-label={muted ? t.unmuteSound : t.muteSound}
-        >
-          {muted ? <VolumeX size={18} /> : <Volume2 size={18} />}
-        </button>
+        <div className="topbar-volume-pill">
+          <button
+            type="button"
+            className="topbar-vol-icon-btn"
+            onClick={onToggleMute}
+            title={muted ? t.unmuteSound : t.muteSound}
+            aria-label={muted ? t.unmuteSound : t.muteSound}
+          >
+            {muted || volume === 0 ? (
+              <VolumeX size={18} />
+            ) : volume < 0.45 ? (
+              <Volume1 size={18} />
+            ) : (
+              <Volume2 size={18} />
+            )}
+          </button>
+          <input
+            type="range"
+            min="0"
+            max="1"
+            step="0.02"
+            value={muted ? 0 : volume}
+            onChange={(e) => onChangeVolume?.(Number(e.target.value))}
+            className="topbar-vol-slider"
+            aria-label="Volume"
+            title={`${Math.round((muted ? 0 : volume) * 100)}%`}
+          />
+          <span className="topbar-vol-pct">{Math.round((muted ? 0 : volume) * 100)}%</span>
+        </div>
 
         {/* Both icon states in markup; CSS hides inactive one per color-scheme */}
         <button

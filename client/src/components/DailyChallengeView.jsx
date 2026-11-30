@@ -17,6 +17,8 @@ export function DailyChallengeView({
   lang,
   categories,
   muted,
+  volume,
+  onChangeVolume,
   initialCompletedSummary,
   onCompleteDaily,
   onExit,
@@ -313,6 +315,8 @@ export function DailyChallengeView({
         categories={categories}
         serverClockOffset={clockOffset}
         globalMuted={muted}
+        volume={volume}
+        onChangeVolume={onChangeVolume}
         canAnswer={!revealData}
         selectedOption={selectedOption}
         isReveal={Boolean(revealData)}

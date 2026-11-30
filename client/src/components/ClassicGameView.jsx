@@ -13,6 +13,8 @@ export function ClassicGameView({
   categories,
   serverClockOffset,
   muted,
+  volume,
+  onChangeVolume,
   onSpin,
   onChooseCrown,
   onSubmitAnswer,
@@ -195,6 +197,8 @@ export function ClassicGameView({
             categories={categories}
             serverClockOffset={serverClockOffset}
             globalMuted={muted}
+            volume={volume}
+            onChangeVolume={onChangeVolume}
             canAnswer={isMyTurn}
             selectedOption={
               game.phase === 'reveal' ? game.answerResult?.optionIndex ?? null : null

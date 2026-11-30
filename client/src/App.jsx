@@ -42,7 +42,26 @@ export default function App() {
       return 'es';
     }
   });
-  const [muted, setMuted] = useState(false);
+  const [muted, setMuted] = useState(() => {
+    try {
+      const saved = localStorage.getItem('mineceraft_muted') === 'true';
+      sound.muted = saved;
+      return saved;
+    } catch {
+      return false;
+    }
+  });
+  const [volume, setVolume] = useState(() => {
+    try {
+      const raw = Number(localStorage.getItem('mineceraft_volume'));
+      const val = Number.isFinite(raw) && raw >= 0 && raw <= 1 ? raw : 0.35;
+      sound.volume = val;
+      return val;
+    } catch {
+      sound.volume = 0.35;
+      return 0.35;
+    }
+  });
   const [myId, setMyId] = useState(socket.id || '');
   const [catalog, setCatalog] = useState({ categories: [] });
   const [room, setRoom] = useState(null);
@@ -113,8 +132,27 @@ export default function App() {
     setMuted((prev) => {
       const next = !prev;
       sound.muted = next;
+      try {
+        localStorage.setItem('mineceraft_muted', String(next));
+      } catch {}
       return next;
     });
+  }, []);
+
+  const handleChangeVolume = useCallback((nextVol) => {
+    const clamped = Math.max(0, Math.min(1, Number(nextVol)));
+    setVolume(clamped);
+    sound.volume = clamped;
+    try {
+      localStorage.setItem('mineceraft_volume', String(clamped));
+    } catch {}
+    if (clamped > 0 && sound.muted) {
+      setMuted(false);
+      sound.muted = false;
+      try {
+        localStorage.setItem('mineceraft_muted', 'false');
+      } catch {}
+    }
   }, []);
 
   const handleToggleTheme = useCallback(() => {
@@ -232,6 +270,8 @@ export default function App() {
         lang={lang}
         onChangeLang={handleChangeLang}
         muted={muted}
+        volume={volume}
+        onChangeVolume={handleChangeVolume}
         onToggleMute={handleToggleMute}
         onToggleTheme={handleToggleTheme}
         roomCode={room?.code || null}
@@ -257,6 +297,8 @@ export default function App() {
           lang={lang}
           categories={catalog.categories}
           muted={muted}
+          volume={volume}
+          onChangeVolume={handleChangeVolume}
           initialCompletedSummary={dailyCompletedToday}
           onCompleteDaily={handleCompleteDaily}
           onExit={handleGoHome}
@@ -289,6 +331,8 @@ export default function App() {
           categories={catalog.categories}
           serverClockOffset={clockOffset}
           muted={muted}
+          volume={volume}
+          onChangeVolume={handleChangeVolume}
           onSubmitAnswer={(idx) => socket.emit('party:answer', idx)}
           onNextRound={() => socket.emit('party:next')}
         />
@@ -303,6 +347,8 @@ export default function App() {
           categories={catalog.categories}
           serverClockOffset={clockOffset}
           muted={muted}
+          volume={volume}
+          onChangeVolume={handleChangeVolume}
           onSpin={() => socket.emit('classic:spin')}
           onChooseCrown={(catId) => socket.emit('classic:chooseCrown', catId)}
           onSubmitAnswer={(idx) => socket.emit('classic:answer', idx)}

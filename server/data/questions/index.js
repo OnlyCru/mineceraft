@@ -8,16 +8,37 @@ const musicaPop = require('./musica_pop');
 const arteLiteratura = require('./arte_literatura');
 const culturaGeneral = require('./cultura_general');
 
+const historiaExtra = require('./extra/historia_extra');
+const pcGamingExtra = require('./extra/pc_gaming_extra');
+const cineSeriesExtra = require('./extra/cine_series_extra');
+const cienciaExtra = require('./extra/ciencia_extra');
+const geografiaExtra = require('./extra/geografia_extra');
+const deportesExtra = require('./extra/deportes_extra');
+const musicaExtra = require('./extra/musica_extra');
+const arteLiteraturaExtra = require('./extra/arte_literatura_extra');
+const culturaGeneralExtra = require('./extra/cultura_general_extra');
+const bonusPack = require('./extra/bonus_pack');
+
 const ALL_QUESTIONS = [
   ...historia,
+  ...historiaExtra,
   ...pcGaming,
+  ...pcGamingExtra,
   ...cineSeries,
+  ...cineSeriesExtra,
   ...ciencia,
+  ...cienciaExtra,
   ...geografia,
+  ...geografiaExtra,
   ...deportes,
+  ...deportesExtra,
   ...musicaPop,
+  ...musicaExtra,
   ...arteLiteratura,
+  ...arteLiteraturaExtra,
   ...culturaGeneral,
+  ...culturaGeneralExtra,
+  ...bonusPack,
 ];
 
 function shuffleArray(items) {
@@ -29,10 +50,6 @@ function shuffleArray(items) {
   return arr;
 }
 
-/**
- * Filter questions by selected categories & subcategories map:
- * selectedSubcategories = { historia: ['mundial', 'chile'], ciencia: ['matematicas', ...] }
- */
 function getFilteredQuestions(selectedSubcategories, customQuestions = []) {
   const pool = [...ALL_QUESTIONS, ...customQuestions];
   if (!selectedSubcategories || Object.keys(selectedSubcategories).length === 0) {
@@ -45,9 +62,6 @@ function getFilteredQuestions(selectedSubcategories, customQuestions = []) {
   });
 }
 
-/**
- * Prepares a question payload for clients (shuffles options and keeps answer index private)
- */
 function prepareQuestionInstance(rawQuestion, lang = 'es') {
   const tr = rawQuestion.translations?.[lang] || rawQuestion.translations?.es || rawQuestion.translations?.en;
   const indexedOptions = tr.options.map((text, idx) => ({

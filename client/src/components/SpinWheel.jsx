@@ -28,14 +28,14 @@ export function SpinWheel({
   onSpin,
 }) {
   const [rotation, setRotation] = useState(0);
-  const lastNonceRef = useRef(0);
+  const lastNonceRef = useRef(isSpinning ? 0 : wheelResult?.spinNonce || 0);
 
   const wedges = [...enabledCategories, 'CROWN'];
   const total = wedges.length;
   const sliceAngle = 360 / total;
 
   useEffect(() => {
-    if (!wheelResult || wheelResult.spinNonce === lastNonceRef.current) return;
+    if (!isSpinning || !wheelResult || wheelResult.spinNonce === lastNonceRef.current) return;
     lastNonceRef.current = wheelResult.spinNonce;
 
     const targetCenterAngle = wheelResult.wedgeIndex * sliceAngle + sliceAngle / 2;
@@ -53,7 +53,7 @@ export function SpinWheel({
     const tickTimes = [120, 240, 380, 540, 720, 930, 1180, 1470, 1810, 2200, 2650, 3050];
     const timers = tickTimes.map((ms) => setTimeout(() => sound.playTick(), ms));
     return () => timers.forEach(clearTimeout);
-  }, [wheelResult, sliceAngle]);
+  }, [isSpinning, wheelResult, sliceAngle]);
 
   const catMap = Object.fromEntries(categories.map((c) => [c.id, c]));
 
@@ -80,7 +80,7 @@ export function SpinWheel({
             transform: `rotate(${rotation}deg)`,
             transition: isSpinning
               ? 'transform 3.25s cubic-bezier(0.14, 0.84, 0.22, 1)'
-              : 'transform 0.4s ease-out',
+              : 'none',
           }}
         >
           <svg viewBox="0 0 400 400" className="wheel-svg">

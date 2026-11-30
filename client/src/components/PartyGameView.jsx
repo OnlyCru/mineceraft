@@ -12,6 +12,8 @@ export function PartyGameView({
   categories,
   serverClockOffset,
   muted,
+  volume,
+  onChangeVolume,
   onSubmitAnswer,
   onNextRound,
 }) {
@@ -71,6 +73,8 @@ export function PartyGameView({
           categories={categories}
           serverClockOffset={serverClockOffset}
           globalMuted={muted}
+          volume={volume}
+          onChangeVolume={onChangeVolume}
           canAnswer={true}
           selectedOption={isReveal ? myRevealAns?.optionIndex ?? mySelected : mySelected}
           isReveal={isReveal}

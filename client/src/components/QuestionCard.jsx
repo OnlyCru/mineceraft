@@ -11,6 +11,8 @@ export function QuestionCard({
   categories,
   serverClockOffset = 0,
   globalMuted = false,
+  volume = 0.35,
+  onChangeVolume,
   canAnswer,
   selectedOption,
   isReveal,
@@ -125,6 +127,8 @@ export function QuestionCard({
               isReveal={isReveal}
               trackMeta={question.trackMeta}
               globalMuted={globalMuted}
+              volume={volume}
+              onChangeVolume={onChangeVolume}
             />
           </div>
         )}

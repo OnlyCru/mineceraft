@@ -1082,4 +1082,6 @@ const MUSIC_TRACKS = [
   },
 ];
 
-module.exports = { MUSIC_TRACKS };
+const { EXTRA_MUSIC_TRACKS } = require('./musicTracksExtra');
+
+module.exports = { MUSIC_TRACKS: [...MUSIC_TRACKS, ...EXTRA_MUSIC_TRACKS] };

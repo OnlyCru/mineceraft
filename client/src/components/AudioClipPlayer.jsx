@@ -1,12 +1,20 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Play, Pause, RotateCcw, Volume2, VolumeX, Disc3, Mic2, Calendar, Music } from 'lucide-react';
 
-export function AudioClipPlayer({ t, audioUrl, clipType, isReveal, trackMeta, globalMuted }) {
+export function AudioClipPlayer({
+  t,
+  audioUrl,
+  clipType,
+  isReveal,
+  trackMeta,
+  globalMuted,
+  volume = 0.35,
+  onChangeVolume,
+}) {
   const audioRef = useRef(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [needsTap, setNeedsTap] = useState(false);
   const [progress, setProgress] = useState(0);
-  const [volume, setVolume] = useState(0.75);
 
   useEffect(() => {
     const el = audioRef.current;
@@ -165,9 +173,9 @@ export function AudioClipPlayer({ t, audioUrl, clipType, isReveal, trackMeta, gl
               type="range"
               min="0"
               max="1"
-              step="0.05"
+              step="0.02"
               value={globalMuted ? 0 : volume}
-              onChange={(e) => setVolume(Number(e.target.value))}
+              onChange={(e) => onChangeVolume?.(Number(e.target.value))}
               className="audio-vol-slider"
             />
           </label>

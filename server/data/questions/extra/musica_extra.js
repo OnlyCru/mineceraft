@@ -1,0 +1,83 @@
+const { q } = require('./helpers');
+
+module.exports = [
+  // ROCK & POP
+  q('mx-roc-1', 'musica_pop', 'rock_pop',
+    ['¿De qué ciudad inglesa provenían los cuatro integrantes de The Beatles?', 'Liverpool', 'Mánchester', 'Londres', 'Birmingham', 'John, Paul, George y Ringo iniciaron su historia tocando en The Cavern Club de Liverpool.'],
+    ['Which English city were all four members of The Beatles from?', 'Liverpool', 'Manchester', 'London', 'Birmingham', 'John, Paul, George, and Ringo rose to fame playing Liverpool’s Cavern Club.'],
+    ['De qual cidade inglesa vieram os quatro integrantes dos Beatles?', 'Liverpool', 'Manchester', 'Londres', 'Birmingham', 'Os Beatles começaram sua trajetória no famoso Cavern Club em Liverpool.']),
+  q('mx-roc-2', 'musica_pop', 'rock_pop',
+    ['¿Qué banda británica de rock progresivo lanzó "The Dark Side of the Moon" con la icónica portada del prisma?', 'Pink Floyd', 'Led Zeppelin', 'Queen', 'Genesis', 'Publicado en 1973, es uno de los álbumes más vendidos y aclamados de la historia.'],
+    ['Which British progressive rock band released "The Dark Side of the Moon" with its iconic prism cover?', 'Pink Floyd', 'Led Zeppelin', 'Queen', 'Genesis', 'Released in 1973, it stayed on the Billboard 200 chart for hundreds of weeks.'],
+    ['Qual banda britânica lançou "The Dark Side of the Moon" com a capa icônica do prisma?', 'Pink Floyd', 'Led Zeppelin', 'Queen', 'Genesis', 'Lançado em 1973, é um dos álbuns mais vendidos e influentes da história.']),
+  q('mx-roc-3', 'musica_pop', 'rock_pop',
+    ['¿Qué vocalista lideró a la banda Nirvana hasta su muerte en 1994?', 'Kurt Cobain', 'Eddie Vedder', 'Chris Cornell', 'Dave Grohl', 'Tras el fin de Nirvana, su baterista Dave Grohl fundó Foo Fighters.'],
+    ['Who was the lead singer and guitarist of Nirvana?', 'Kurt Cobain', 'Eddie Vedder', 'Chris Cornell', 'Dave Grohl', 'After Nirvana ended, drummer Dave Grohl went on to form Foo Fighters.'],
+    ['Quem era o vocalista e guitarrista do Nirvana?', 'Kurt Cobain', 'Eddie Vedder', 'Chris Cornell', 'Dave Grohl', 'Após o fim do Nirvana, o baterista Dave Grohl fundou o Foo Fighters.']),
+  q('mx-roc-4', 'musica_pop', 'rock_pop',
+    ['¿Qué banda chilena de Concepción creó éxitos como "Bailando Solo" y "Llueve Sobre la Ciudad"?', 'Los Bunkers', 'Los Tres', 'Chancho en Piedra', 'Lucybell', 'Los Bunkers llenaron el Estadio Nacional de Chile en su gira de regreso en 2024.'],
+    ['Which Chilean rock band from Concepción created hits like "Bailando Solo" and "Llueve Sobre la Ciudad"?', 'Los Bunkers', 'Los Tres', 'Chancho en Piedra', 'Lucybell', 'Los Bunkers are one of Chile’s most celebrated modern rock bands.'],
+    ['Qual banda chilena de Concepción criou sucessos como "Bailando Solo" e "Llueve Sobre la Ciudad"?', 'Los Bunkers', 'Los Tres', 'Chancho en Piedra', 'Lucybell', 'Os Bunkers são uma das maiores bandas do rock chileno moderno.']),
+
+  // URBANO & LATINO
+  q('mx-urb-1', 'musica_pop', 'urbano_latino',
+    ['¿De qué país es originario el productor argentino famoso por sus "BZRP Music Sessions"?', 'Argentina', 'España', 'México', 'Colombia', 'Gonzalo Julián Conde (Bizarrap) nació en Ramos Mejía, Buenos Aires.'],
+    ['Which country is producer Bizarrap ("BZRP Music Sessions") from?', 'Argentina', 'Spain', 'Mexico', 'Colombia', 'Bizarrap was born in Ramos Mejía, Greater Buenos Aires.'],
+    ['De qual país é o produtor Bizarrap, famoso pelas "BZRP Music Sessions"?', 'Argentina', 'Espanha', 'México', 'Colômbia', 'Bizarrap nasceu em Buenos Aires, na Argentina.']),
+  q('mx-urb-2', 'musica_pop', 'urbano_latino',
+    ['¿Cómo se llama el apodo histórico con el que se conoce a Daddy Yankee en el reguetón?', 'The Big Boss (El Cangri)', 'El Conejo Malo', 'El Ferxxo', 'El Negrito de Ojos Claros', 'Daddy Yankee popularizó el reguetón a nivel mundial con "Gasolina" en 2004.'],
+    ['What iconic nickname is reggaeton pioneer Daddy Yankee known by?', 'The Big Boss (El Cangri)', 'El Conejo Malo', 'Ferxxo', 'El Rey', 'Daddy Yankee propelled reggaeton worldwide with 2004’s "Gasolina".'],
+    ['Qual é o apelido icônico do pioneiro do reggaeton Daddy Yankee?', 'The Big Boss (El Cangri)', 'El Conejo Malo', 'Ferxxo', 'El Rey', 'Daddy Yankee levou o reggaeton ao mundo com "Gasolina" em 2004.']),
+  q('mx-urb-3', 'musica_pop', 'urbano_latino',
+    ['¿Qué cantante colombiana ganó el Grammy al Mejor Álbum de Música Urbana por "Mañana Será Bonito"?', 'Karol G', 'Shakira', 'Kali Uchis', 'Greeicy', 'Karol G fue la primera mujer en debutar #1 en el Billboard 200 con un álbum totalmente en español.'],
+    ['Which Colombian star debuted at #1 on the Billboard 200 with her all-Spanish album "Mañana Será Bonito"?', 'Karol G', 'Shakira', 'Kali Uchis', 'Greeicy', 'Karol G made chart history with "Mañana Será Bonito" in 2023.'],
+    ['Qual cantora colombiana estreou em 1º lugar na Billboard 200 com "Mañana Será Bonito"?', 'Karol G', 'Shakira', 'Kali Uchis', 'Greeicy', 'Karol G fez história com o álbum todo em espanhol em 2023.']),
+
+  // BANDAS SONORAS
+  q('mx-ost-1', 'musica_pop', 'bandas_sonoras',
+    ['¿Qué compositor italiano creó la legendaria música de los spaghetti westerns como "El bueno, el malo y el feo"?', 'Ennio Morricone', 'Nino Rota', 'Hans Zimmer', 'Ludovico Einaudi', 'El famoso silbido de "El bueno, el malo y el feo" es uno de los temas más reconocibles del cine.'],
+    ['Which Italian composer scored classic spaghetti westerns like "The Good, the Bad and the Ugly"?', 'Ennio Morricone', 'Nino Rota', 'Hans Zimmer', 'Ludovico Einaudi', 'Morricone composed over 400 scores for cinema and television.'],
+    ['Qual compositor italiano criou a trilha de "Três Homens em Conflito" ("O Bom, o Mau e o Feio")?', 'Ennio Morricone', 'Nino Rota', 'Hans Zimmer', 'Ludovico Einaudi', 'Morricone compôs mais de 400 trilhas para cinema e TV.']),
+  q('mx-ost-2', 'musica_pop', 'bandas_sonoras',
+    ['¿Quién compuso la épica banda sonora de la trilogía de "El Señor de los Anillos"?', 'Howard Shore', 'John Williams', 'Hans Zimmer', 'James Horner', 'Howard Shore ganó tres premios Óscar por su trabajo en la Tierra Media.'],
+    ['Who composed the epic film scores for "The Lord of the Rings" trilogy?', 'Howard Shore', 'John Williams', 'Hans Zimmer', 'James Horner', 'Howard Shore won three Academy Awards for his Middle-earth music.'],
+    ['Quem compôs a trilha sonora épica da trilogia "O Senhor dos Anéis"?', 'Howard Shore', 'John Williams', 'Hans Zimmer', 'James Horner', 'Howard Shore venceu três Oscars pela trilha da Terra-média.']),
+
+  // CLÁSICOS 60s & 70s
+  q('mx-6070-1', 'musica_pop', 'clasicos_60_70',
+    ['¿Qué cuarteto sueco conquistó Eurovisión 1974 con "Waterloo" y lanzó "Dancing Queen"?', 'ABBA', 'Bee Gees', 'Fleetwood Mac', 'Boney M.', 'El nombre ABBA surge de las iniciales de Agnetha, Björn, Benny y Anni-Frid.'],
+    ['Which Swedish quartet won Eurovision 1974 with "Waterloo" and released "Dancing Queen"?', 'ABBA', 'Bee Gees', 'Fleetwood Mac', 'Boney M.', 'ABBA stands for the initials of Agnetha, Björn, Benny, and Anni-Frid.'],
+    ['Qual quarteto sueco venceu o Eurovision 1974 com "Waterloo" e lançou "Dancing Queen"?', 'ABBA', 'Bee Gees', 'Fleetwood Mac', 'Boney M.', 'ABBA vem das iniciais de Agnetha, Björn, Benny e Anni-Frid.']),
+  q('mx-6070-2', 'musica_pop', 'clasicos_60_70',
+    ['¿Qué trío de hermanos creó los grandes himnos disco de "Fiebre de Sábado por la Noche" como "Stayin’ Alive"?', 'Bee Gees', 'Jackson 5', 'Earth, Wind & Fire', 'Kool & The Gang', 'Barry, Robin y Maurice Gibb dominaron la era disco de finales de los años 70.'],
+    ['Which trio of brothers created the Saturday Night Fever disco anthem "Stayin’ Alive"?', 'Bee Gees', 'Jackson 5', 'Earth, Wind & Fire', 'Kool & The Gang', 'Barry, Robin, and Maurice Gibb defined the late-1970s disco sound.'],
+    ['Qual trio de irmãos criou o hino disco "Stayin’ Alive" para "Os Embalos de Sábado à Noite"?', 'Bee Gees', 'Jackson 5', 'Earth, Wind & Fire', 'Kool & The Gang', 'Barry, Robin e Maurice Gibb marcaram a era disco dos anos 70.']),
+  q('mx-6070-3', 'musica_pop', 'clasicos_60_70',
+    ['¿Qué cantante estadounidense es mundialmente conocido como "El Rey del Rock and Roll"?', 'Elvis Presley', 'Chuck Berry', 'Little Richard', 'Johnny Cash', 'Su mansión Graceland en Memphis es uno de los lugares musicales más visitados del mundo.'],
+    ['Which American singer is universally known as "The King of Rock and Roll"?', 'Elvis Presley', 'Chuck Berry', 'Little Richard', 'Johnny Cash', 'His Graceland estate in Memphis remains a major music landmark.'],
+    ['Qual cantor americano é mundialmente conhecido como "O Rei do Rock and Roll"?', 'Elvis Presley', 'Chuck Berry', 'Little Richard', 'Johnny Cash', 'Sua mansão Graceland em Memphis é um dos maiores marcos da música.']),
+  q('mx-6070-4', 'musica_pop', 'clasicos_60_70',
+    ['¿Qué emblemática agrupación chilena de baladas de los 60 y 70 popularizó "Y Volveré" en toda Latinoamérica?', 'Los Ángeles Negros', 'Los Jaivas', 'Inti-Illimani', 'Los Iracundos', 'Nacidos en San Carlos (Ñuble), Los Ángeles Negros fueron sampleados incluso por artistas de hip-hop como Beastie Boys.'],
+    ['Which iconic Chilean band of the late 1960s and 70s popularized "Y Volveré" across Latin America?', 'Los Ángeles Negros', 'Los Jaivas', 'Inti-Illimani', 'Los Iracundos', 'Their soulful grooves were even sampled by the Beastie Boys and Jay-Z.'],
+    ['Qual banda chilena icônica dos anos 60 e 70 popularizou "Y Volveré" pela América Latina?', 'Los Ángeles Negros', 'Los Jaivas', 'Inti-Illimani', 'Los Iracundos', 'Seu som único foi até sampleado por artistas internacionais de hip-hop.']),
+
+  // CLÁSICOS 80s & 90s
+  q('mx-8090-1', 'musica_pop', 'clasicos_80_90',
+    ['¿Qué cantante mexicano apodado "El Sol de México" lanzó éxitos como "La Incondicional" y "Ahora Te Puedes Marchar"?', 'Luis Miguel', 'José José', 'Juan Gabriel', 'Cristian Castro', 'Luis Miguel comenzó su carrera profesional con apenas 11 años.'],
+    ['Which Mexican superstar nicknamed "El Sol de México" sang "La Incondicional" and "Ahora Te Puedes Marchar"?', 'Luis Miguel', 'José José', 'Juan Gabriel', 'Cristian Castro', 'Luis Miguel became one of Latin America’s best-selling singers of all time.'],
+    ['Qual cantor mexicano apelidado de "El Sol de México" cantou "La Incondicional"?', 'Luis Miguel', 'José José', 'Juan Gabriel', 'Cristian Castro', 'Luis Miguel é um dos artistas latinos que mais venderam discos na história.']),
+  q('mx-8090-2', 'musica_pop', 'clasicos_80_90',
+    ['¿Qué artista estadounidense es conocida históricamente como la "Reina del Pop" por éxitos como "Like a Prayer" y "Material Girl"?', 'Madonna', 'Cyndi Lauper', 'Cher', 'Whitney Houston', 'Madonna ha reinventado su estilo a lo largo de más de cuatro décadas.'],
+    ['Which American singer is widely known as the "Queen of Pop" for hits like "Like a Prayer" and "Material Girl"?', 'Madonna', 'Cyndi Lauper', 'Cher', 'Whitney Houston', 'Madonna holds the record for best-selling female recording artist of all time.'],
+    ['Qual cantora americana é conhecida como a "Rainha do Pop" por sucessos como "Like a Prayer"?', 'Madonna', 'Cyndi Lauper', 'Cher', 'Whitney Houston', 'Madonna é a artista feminina que mais vendeu discos na história.']),
+
+  // HITS 2000s-2020s
+  q('mx-00-1', 'musica_pop', 'pop_2000s',
+    ['¿Qué cantante estadounidense batió récords mundiales con su gira "The Eras Tour"?', 'Taylor Swift', 'Beyoncé', 'Dua Lipa', 'Ariana Grande', 'The Eras Tour se convirtió en la gira de conciertos más taquillera de la historia.'],
+    ['Which American singer broke all-time concert records with "The Eras Tour"?', 'Taylor Swift', 'Beyoncé', 'Dua Lipa', 'Ariana Grande', 'The Eras Tour became the highest-grossing concert tour in history.'],
+    ['Qual cantora americana quebrou todos os recordes de bilheteria com a turnê "The Eras Tour"?', 'Taylor Swift', 'Beyoncé', 'Dua Lipa', 'Ariana Grande', 'A The Eras Tour tornou-se a turnê mais lucrativa da história.']),
+  q('mx-00-2', 'musica_pop', 'pop_2000s',
+    ['¿Qué artista surcoreano rompió el contador de visitas de YouTube en 2012 con "Gangnam Style"?', 'PSY', 'BTS', 'G-Dragon', 'Rain', 'YouTube tuvo que actualizar su contador de 32 bits a 64 bits porque el video superó los 2.147 millones de vistas.'],
+    ['Which South Korean artist forced YouTube to upgrade its view counter with 2012’s "Gangnam Style"?', 'PSY', 'BTS', 'G-Dragon', 'Rain', 'YouTube upgraded from a 32-bit to a 64-bit integer counter after it passed 2.147 billion views.'],
+    ['Qual artista sul-coreano obrigou o YouTube a atualizar seu contador de visualizações com "Gangnam Style"?', 'PSY', 'BTS', 'G-Dragon', 'Rain', 'O YouTube teve de migrar o contador de 32 bits para 64 bits ao passar de 2,1 bilhões de views.']),
+];

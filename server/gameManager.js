@@ -259,6 +259,7 @@ class GameManager {
       room.game.turnIndex = leavingIdx % room.players.length;
       room.game.activePlayerId = room.players[room.game.turnIndex].id;
       room.game.phase = 'wheel';
+      room.game.wheelResult = null;
       room.game.question = null;
       room.game.answerResult = null;
       room.game.isCrownQuestion = false;
@@ -816,6 +817,7 @@ class GameManager {
     }
 
     room.game.phase = 'wheel';
+    room.game.wheelResult = null;
     room.game.isCrownQuestion = false;
     room.game.targetCrownCategory = null;
     room.game.question = null;
