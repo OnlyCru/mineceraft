@@ -25,17 +25,19 @@ export function QuestionCard({
   continueLabel,
   spectatingLabel,
 }) {
-  const [remainingMs, setRemainingMs] = useState(question?.durationMs || 20000);
+  const [secsLeft, setSecsLeft] = useState(() => Math.ceil((question?.durationMs || 20000) / 1000));
 
+  // Only re-render when the displayed integer second actually changes (1x/sec instead of 10x/sec!)
   useEffect(() => {
     if (!question || isReveal) return;
-    const tick = () => {
+    const updateSec = () => {
       const approxServerNow = Date.now() + serverClockOffset;
-      const elapsed = approxServerNow - question.startedAt;
-      setRemainingMs(Math.max(0, question.durationMs - elapsed));
+      const rem = Math.max(0, question.durationMs - (approxServerNow - question.startedAt));
+      const nextSec = Math.ceil(rem / 1000);
+      setSecsLeft((prev) => (prev === nextSec ? prev : nextSec));
     };
-    tick();
-    const id = setInterval(tick, 100);
+    updateSec();
+    const id = setInterval(updateSec, 250);
     return () => clearInterval(id);
   }, [question, isReveal, serverClockOffset]);
 
@@ -61,9 +63,10 @@ export function QuestionCard({
   const sub = cat?.subcategories?.find((s) => s.id === question.subcategory);
   const tr = question.translations?.[lang] || question.translations?.es || question.translations?.en;
 
-  const pct = Math.max(0, Math.min(100, (remainingMs / question.durationMs) * 100));
-  const secsLeft = Math.ceil(remainingMs / 1000);
+  const totalSecs = Math.max(1, Math.round(question.durationMs / 1000));
+  const pct = Math.max(0, Math.min(100, (secsLeft / totalSecs) * 100));
   const timerState = pct < 25 ? 'danger' : pct < 50 ? 'warn' : 'ok';
+  const elapsedInitMs = Math.max(0, Date.now() + serverClockOffset - question.startedAt);
 
   return (
     <div className="question-shell">
@@ -102,11 +105,19 @@ export function QuestionCard({
           </div>
         </div>
 
-        {/* Glossy Duolingo timer bar */}
+        {/* Pure transform-based progress bar (zero layout reflow on CPU) */}
         <div className="duo-progress-track">
           <div
-            className={`duo-progress-fill fill-${timerState}`}
-            style={{ width: `${isReveal ? 0 : pct}%` }}
+            key={question.id + '-' + question.startedAt}
+            className={`duo-progress-fill fill-${timerState} ${isReveal ? 'fill-stopped' : 'fill-running'}`}
+            style={
+              isReveal
+                ? { transform: 'scaleX(0)' }
+                : {
+                    animationDuration: `${question.durationMs}ms`,
+                    animationDelay: `-${Math.min(question.durationMs, elapsedInitMs)}ms`,
+                  }
+            }
           />
         </div>
 

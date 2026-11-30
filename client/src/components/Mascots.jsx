@@ -1,13 +1,25 @@
 import React, { useId } from 'react';
 import { AVATAR_BGS, AVATAR_COLORS, normalizeAvatar } from '../utils/avatar';
 
-export function CategoryMascot({ type, size = 44, className = '' }) {
-  const s = { width: size, height: size, display: 'inline-block', flexShrink: 0 };
+export const CategoryMascot = React.memo(function CategoryMascot({
+  type,
+  size = 44,
+  className = '',
+  nested = false,
+}) {
+  const svgProps = nested
+    ? { width: size, height: size, viewBox: '0 0 64 64', className, 'aria-hidden': 'true' }
+    : {
+        viewBox: '0 0 64 64',
+        style: { width: size, height: size, display: 'inline-block', flexShrink: 0 },
+        className,
+        'aria-hidden': 'true',
+      };
 
   switch (type) {
     case 'helmet': // Historia
       return (
-        <svg viewBox="0 0 64 64" style={s} className={className} aria-hidden="true">
+        <svg {...svgProps}>
           <path d="M22 10 C32 2, 46 6, 52 16 C44 15, 36 16, 28 19 Z" fill="#EF4444" />
           <path d="M14 34 C14 20, 22 14, 32 14 C42 14, 50 20, 50 34 L50 48 C50 53, 45 56, 39 56 L25 56 C19 56, 14 53, 14 48 Z" fill="#F59E0B" stroke="#B45309" strokeWidth="3" />
           <path d="M18 32 H46 V40 H36 V49 H28 V40 H18 Z" fill="#FEF3C7" />
@@ -21,7 +33,7 @@ export function CategoryMascot({ type, size = 44, className = '' }) {
 
     case 'gamepad': // PC & Gaming
       return (
-        <svg viewBox="0 0 64 64" style={s} className={className} aria-hidden="true">
+        <svg {...svgProps}>
           <rect x="8" y="18" width="48" height="30" rx="15" fill="#8B5CF6" stroke="#5B21B6" strokeWidth="3" />
           <ellipse cx="22" cy="31" rx="6.5" ry="6.5" fill="#FFF" />
           <ellipse cx="42" cy="31" rx="6.5" ry="6.5" fill="#FFF" />
@@ -38,7 +50,7 @@ export function CategoryMascot({ type, size = 44, className = '' }) {
 
     case 'popcorn': // Cine & Series
       return (
-        <svg viewBox="0 0 64 64" style={s} className={className} aria-hidden="true">
+        <svg {...svgProps}>
           <circle cx="21" cy="20" r="8" fill="#FEF08A" stroke="#CA8A04" strokeWidth="2.2" />
           <circle cx="32" cy="16" r="9" fill="#FEF9C3" stroke="#CA8A04" strokeWidth="2.2" />
           <circle cx="43" cy="20" r="8" fill="#FEF08A" stroke="#CA8A04" strokeWidth="2.2" />
@@ -56,7 +68,7 @@ export function CategoryMascot({ type, size = 44, className = '' }) {
 
     case 'flask': // Ciencia
       return (
-        <svg viewBox="0 0 64 64" style={s} className={className} aria-hidden="true">
+        <svg {...svgProps}>
           <circle cx="38" cy="11" r="3" fill="#86EFAC" />
           <circle cx="28" cy="8" r="2.2" fill="#4ADE80" />
           <path d="M25 14 H39 V25 L52 47 C54 51, 51 56, 46 56 H18 C13 56, 10 51, 12 47 L25 25 Z" fill="#58CC02" stroke="#2D7A00" strokeWidth="3" strokeLinejoin="round" />
@@ -73,7 +85,7 @@ export function CategoryMascot({ type, size = 44, className = '' }) {
 
     case 'globe': // Geografía
       return (
-        <svg viewBox="0 0 64 64" style={s} className={className} aria-hidden="true">
+        <svg {...svgProps}>
           <circle cx="32" cy="32" r="23" fill="#1CB0F6" stroke="#0369A1" strokeWidth="3" />
           <path d="M16 24 C20 18, 28 19, 27 26 C26 30, 18 33, 15 29 Z" fill="#58CC02" />
           <path d="M36 16 C43 16, 51 22, 49 29 C46 33, 39 30, 38 24 Z" fill="#58CC02" />
@@ -90,7 +102,7 @@ export function CategoryMascot({ type, size = 44, className = '' }) {
 
     case 'ball': // Deportes
       return (
-        <svg viewBox="0 0 64 64" style={s} className={className} aria-hidden="true">
+        <svg {...svgProps}>
           <circle cx="32" cy="33" r="22" fill="#FF9600" stroke="#C2410C" strokeWidth="3" />
           <path d="M14 23 H50" stroke="#FFF" strokeWidth="4" strokeLinecap="round" />
           <path d="M14 23 H50" stroke="#EF4444" strokeWidth="2" strokeLinecap="round" />
@@ -106,7 +118,7 @@ export function CategoryMascot({ type, size = 44, className = '' }) {
 
     case 'headphones': // Música & Pop
       return (
-        <svg viewBox="0 0 64 64" style={s} className={className} aria-hidden="true">
+        <svg {...svgProps}>
           <path d="M14 34 C14 18, 22 12, 32 12 C42 12, 50 18, 50 34" stroke="#0F766E" strokeWidth="5" fill="none" strokeLinecap="round" />
           <rect x="8" y="30" width="9" height="16" rx="4.5" fill="#14B8A6" stroke="#0F766E" strokeWidth="2.5" />
           <rect x="47" y="30" width="9" height="16" rx="4.5" fill="#14B8A6" stroke="#0F766E" strokeWidth="2.5" />
@@ -123,7 +135,7 @@ export function CategoryMascot({ type, size = 44, className = '' }) {
 
     case 'palette': // Arte & Literatura
       return (
-        <svg viewBox="0 0 64 64" style={s} className={className} aria-hidden="true">
+        <svg {...svgProps}>
           <path d="M32 11 C46 11, 55 20, 55 32 C55 43, 46 49, 39 48 C35 47, 35 53, 30 54 C19 55, 9 45, 9 33 C9 20, 19 11, 32 11 Z" fill="#FF4B4B" stroke="#B91C1C" strokeWidth="3" />
           <circle cx="21" cy="22" r="3.5" fill="#FACC15" />
           <circle cx="32" cy="18" r="3.5" fill="#38BDF8" />
@@ -140,7 +152,7 @@ export function CategoryMascot({ type, size = 44, className = '' }) {
 
     case 'crown': // Golden Crown
       return (
-        <svg viewBox="0 0 64 64" style={s} className={className} aria-hidden="true">
+        <svg {...svgProps}>
           <path d="M10 46 L14 20 L25 32 L32 14 L39 32 L50 20 L54 46 Z" fill="#FFC800" stroke="#B45309" strokeWidth="3" strokeLinejoin="round" />
           <rect x="12" y="45" width="40" height="8" rx="4" fill="#F59E0B" stroke="#B45309" strokeWidth="3" />
           <circle cx="32" cy="14" r="3.8" fill="#EF4444" stroke="#B45309" strokeWidth="2" />
@@ -152,7 +164,7 @@ export function CategoryMascot({ type, size = 44, className = '' }) {
     case 'owl': // Cultura & Mundo
     default:
       return (
-        <svg viewBox="0 0 64 64" style={s} className={className} aria-hidden="true">
+        <svg {...svgProps}>
           <path d="M14 20 L22 12 L27 18 H37 L42 12 L50 20 V42 C50 51, 42 56, 32 56 C22 56, 14 51, 14 42 Z" fill="#CE82FF" stroke="#7E22CE" strokeWidth="3" strokeLinejoin="round" />
           <ellipse cx="32" cy="45" rx="11" ry="8" fill="#F3E8FF" />
           <circle cx="24" cy="31" r="7" fill="#FFF" stroke="#7E22CE" strokeWidth="2" />
@@ -165,7 +177,7 @@ export function CategoryMascot({ type, size = 44, className = '' }) {
         </svg>
       );
   }
-}
+});
 
 function SpeciesBody({ species, color, shade, tint, hasHat }) {
   switch (species) {
@@ -483,7 +495,6 @@ function HatLayer({ hat }) {
           fill="none"
           stroke="#FDE047"
           strokeWidth="4.5"
-          style={{ filter: 'drop-shadow(0 0 4px #FACC15)' }}
         />
       );
     default:
@@ -491,7 +502,7 @@ function HatLayer({ hat }) {
   }
 }
 
-export function PlayerAvatar({ avatar, size = 44, className = '' }) {
+export const PlayerAvatar = React.memo(function PlayerAvatar({ avatar, size = 44, className = '' }) {
   const uid = useId();
   const cfg = normalizeAvatar(avatar);
   const bgMeta = AVATAR_BGS.find((b) => b.id === cfg.bg) || AVATAR_BGS[0];
@@ -547,4 +558,4 @@ export function PlayerAvatar({ avatar, size = 44, className = '' }) {
       </svg>
     </span>
   );
-}
+});

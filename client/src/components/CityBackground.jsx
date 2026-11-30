@@ -1,6 +1,6 @@
 import React from 'react';
 
-export function CityBackground() {
+export const CityBackground = React.memo(function CityBackground() {
   return (
     <div className="city-bg-root" aria-hidden="true">
       {/* Sky celestial elements (Sun + Clouds in Light, Moon + Stars in Dark) */}
@@ -311,4 +311,4 @@ export function CityBackground() {
       <div className="city-readability-veil" />
     </div>
   );
-}
+});

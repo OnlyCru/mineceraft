@@ -127,8 +127,7 @@ body {
   justify-content: space-between;
   gap: 12px;
   padding: 12px 24px;
-  background: color-mix(in srgb, var(--bg-surface) 92%, transparent);
-  backdrop-filter: blur(12px);
+  background: var(--bg-surface);
   border-bottom: 3px solid var(--border-color);
   flex-wrap: wrap;
 }
@@ -288,13 +287,12 @@ body {
 
 /* ============ Duolingo 3D Cards & Buttons ============ */
 .duo-card {
-  background: color-mix(in srgb, var(--bg-surface) 93%, transparent);
-  backdrop-filter: blur(10px);
+  background: var(--bg-surface);
   border: 2px solid var(--border-color);
   border-bottom: 5px solid var(--border-lip);
   border-radius: var(--radius-lg);
   padding: 22px;
-  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.14);
 }
 
 .duo-btn {
@@ -406,7 +404,11 @@ body {
 }
 
 .pulse-cta:not(:disabled) {
-  animation: gentle-pulse 2.2s infinite;
+  /* Kept static for smooth no-GPU performance; crisp hover lift instead */
+}
+
+.pulse-cta:not(:disabled):hover {
+  transform: translateY(-2px);
 }
 
 @keyframes gentle-pulse {
@@ -494,22 +496,10 @@ body {
   background: var(--bg);
   border: 3px solid rgba(255, 255, 255, 0.8);
   box-shadow: 0 6px 0 rgba(15, 23, 42, 0.12);
-  animation: mascot-bob 3s ease-in-out infinite;
-  animation-delay: var(--delay);
 }
 
 .parade-center {
   transform: translateY(-8px);
-}
-
-@keyframes mascot-bob {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-8px);
-  }
 }
 
 .hero-title {
@@ -1174,8 +1164,7 @@ dialog:modal {
 dialog::backdrop {
   overflow: hidden;
   overscroll-behavior: contain;
-  background: rgba(15, 23, 42, 0.58);
-  backdrop-filter: blur(4px);
+  background: rgba(10, 18, 28, 0.72);
 }
 
 .dialog-header {
@@ -1351,7 +1340,7 @@ dialog::backdrop {
   animation: gentle-pulse 0.6s infinite;
 }
 
-/* Duolingo Glossy Progress Bar */
+/* Duolingo Glossy Progress Bar (transform-only: zero layout reflow) */
 .duo-progress-track {
   height: 14px;
   background: var(--border-color);
@@ -1359,10 +1348,27 @@ dialog::backdrop {
 }
 
 .duo-progress-fill {
+  width: 100%;
   height: 100%;
+  transform-origin: left center;
   border-radius: 0 999px 999px 0;
   position: relative;
-  transition: width 0.12s linear, background-color 0.25s ease;
+  transition: background-color 0.25s ease;
+}
+
+.duo-progress-fill.fill-running {
+  animation-name: duo-countdown-scale;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+@keyframes duo-countdown-scale {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
 }
 
 .duo-progress-fill::after {
@@ -1863,7 +1869,6 @@ dialog::backdrop {
   left: 50%;
   transform: translateX(-50%);
   z-index: 10;
-  filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.28));
 }
 
 .wheel-rim {
@@ -1873,7 +1878,7 @@ dialog::backdrop {
   border-radius: 50%;
   padding: 12px;
   background: linear-gradient(145deg, #ffffff, #e2e8f0);
-  box-shadow: 0 10px 0 var(--border-lip), 0 18px 34px rgba(15, 23, 42, 0.22);
+  box-shadow: 0 10px 0 var(--border-lip);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1884,6 +1889,7 @@ dialog::backdrop {
   height: 100%;
   border-radius: 50%;
   overflow: hidden;
+  contain: layout paint;
 }
 
 .wheel-svg {
@@ -1898,7 +1904,6 @@ dialog::backdrop {
   display: flex;
   align-items: center;
   justify-content: center;
-  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.22));
 }
 
 .wheel-center-btn {
@@ -1925,7 +1930,7 @@ dialog::backdrop {
 }
 
 .wheel-center-btn.can-spin {
-  animation: gentle-pulse 1.5s infinite;
+  box-shadow: 0 6px 0 var(--duo-amber-lip), 0 0 0 6px rgba(255, 200, 0, 0.35);
 }
 
 .wheel-center-btn:not(:disabled):active {
@@ -2105,7 +2110,7 @@ dialog::backdrop {
   width: 12px;
   height: 16px;
   border-radius: 4px;
-  animation: confetti-fall 3.8s linear infinite;
+  animation: confetti-fall 3.4s ease-out 1 forwards;
 }
 
 @keyframes confetti-fall {
@@ -2276,7 +2281,6 @@ dialog::backdrop {
 
 .floating-reaction-emoji {
   font-size: 2.3rem;
-  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.2));
 }
 
 .floating-reaction-name {
@@ -2343,6 +2347,7 @@ dialog::backdrop {
   z-index: 0;
   pointer-events: none;
   overflow: hidden;
+  contain: strict;
   background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 56%, var(--sky-bottom) 100%);
 }
 
@@ -2424,62 +2429,13 @@ dialog::backdrop {
   );
 }
 
-.cloud-drift-slow {
-  animation: cloud-drift 48s ease-in-out infinite alternate;
-}
-
-.cloud-drift-med {
-  animation: cloud-drift 34s ease-in-out infinite alternate-reverse;
-}
-
-@keyframes cloud-drift {
-  from {
-    transform: translateX(-28px);
-  }
-  to {
-    transform: translateX(36px);
-  }
-}
-
-.stars-twinkle {
-  animation: stars-pulse 4s ease-in-out infinite alternate;
-}
-
-@keyframes stars-pulse {
-  from {
-    opacity: 0.48;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-.beam-left {
-  transform-origin: 912px 235px;
-  animation: beam-sway-left 7s ease-in-out infinite alternate;
-}
-
+/* Static, zero-CPU cityscape layers (no continuous full-screen repaints without GPU) */
+.cloud-drift-slow,
+.cloud-drift-med,
+.stars-twinkle,
+.beam-left,
 .beam-right {
-  transform-origin: 948px 235px;
-  animation: beam-sway-right 7s ease-in-out infinite alternate;
-}
-
-@keyframes beam-sway-left {
-  from {
-    transform: rotate(-7deg);
-  }
-  to {
-    transform: rotate(9deg);
-  }
-}
-
-@keyframes beam-sway-right {
-  from {
-    transform: rotate(7deg);
-  }
-  to {
-    transform: rotate(-9deg);
-  }
+  animation: none;
 }
 
 /* ============ Avatar Customizer Studio ============ */
@@ -2913,9 +2869,11 @@ dialog.avatar-dialog {
 
 .eq-bars span {
   width: 5px;
-  height: 6px;
+  height: 22px;
   border-radius: 999px;
   background: #00cd9c;
+  transform-origin: bottom center;
+  transform: scaleY(0.28);
 }
 
 .eq-bars.playing span {
@@ -2937,10 +2895,10 @@ dialog.avatar-dialog {
 
 @keyframes eq-bounce {
   from {
-    height: 5px;
+    transform: scaleY(0.24);
   }
   to {
-    height: 22px;
+    transform: scaleY(1);
   }
 }
 
@@ -3390,5 +3348,16 @@ dialog.avatar-dialog {
   }
   .podium-col {
     width: 102px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

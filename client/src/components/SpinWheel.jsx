@@ -118,18 +118,16 @@ export function SpinWheel({
                       ? t.crownWedge
                       : (cat?.names?.[lang] || cat?.names?.es || wedgeId).slice(0, 11)}
                   </text>
-                  {/* Mascot badge inside wedge */}
-                  <foreignObject
-                    x={iconPos.x - 24}
-                    y={iconPos.y - 24}
-                    width="48"
-                    height="48"
-                    transform={`rotate(${mid}, ${iconPos.x}, ${iconPos.y})`}
+                  {/* Pure SVG mascot badge inside wedge (zero foreignObject overhead without GPU) */}
+                  <g
+                    transform={`translate(${iconPos.x}, ${iconPos.y}) rotate(${mid}) translate(-20, -20)`}
                   >
-                    <div className="wheel-mascot-slot">
-                      <CategoryMascot type={isCrown ? 'crown' : cat?.mascot || 'owl'} size={40} />
-                    </div>
-                  </foreignObject>
+                    <CategoryMascot
+                      type={isCrown ? 'crown' : cat?.mascot || 'owl'}
+                      size={40}
+                      nested
+                    />
+                  </g>
                 </g>
               );
             })}

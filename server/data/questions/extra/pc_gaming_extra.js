@@ -31,9 +31,9 @@ module.exports = [
 
   // VALORANT
   q('px-val-1', 'pc_gaming', 'valorant',
-    ['En VALORANT, ¿qué duelista surcoreana destaca por su dash rápido y lanzar cuchillos con su definitiva?', 'Jett', 'Neon', 'Reyna', 'Raze'],
-    ['In VALORANT, which South Korean duelist is famous for her Tailwind dash and Blade Storm knives?', 'Jett', 'Neon', 'Reyna', 'Raze'],
-    ['Em VALORANT, qual duelista sul-coreana é famosa pelo dash rápido e facas na ultimate?', 'Jett', 'Neon', 'Reyna', 'Raze']),
+    ['En VALORANT, ¿qué duelista surcoreana destaca por su dash rápido y lanzar cuchillos con su definitiva?', 'Jett', 'Neon', 'Reyna', 'Raze', 'Jett domina el viento con Viento de Cola (dash) y su definitiva Tormenta de Cuchillas.'],
+    ['In VALORANT, which South Korean duelist is famous for her Tailwind dash and Blade Storm knives?', 'Jett', 'Neon', 'Reyna', 'Raze', 'Jett harnesses wind powers with her Tailwind dash and pinpoint Blade Storm knives.'],
+    ['Em VALORANT, qual duelista sul-coreana é famosa pelo dash rápido e facas na ultimate?', 'Jett', 'Neon', 'Reyna', 'Raze', 'Jett controla o vento com seu dash Brisa de Impulso e a ultimate Tormenta de Aço.']),
   q('px-val-2', 'pc_gaming', 'valorant',
     ['¿Cuántas rondas necesita ganar un equipo en VALORANT para llevarse una partida competitiva estándar (sin prórroga)?', '13 rondas', '16 rondas', '10 rondas', '15 rondas', 'Las partidas estándar son al mejor de 24 rondas; el primero en llegar a 13 gana.'],
     ['How many rounds must a team win to claim a standard VALORANT match (without overtime)?', '13 rounds', '16 rounds', '10 rounds', '15 rounds', 'Standard matches are first to 13 rounds.'],

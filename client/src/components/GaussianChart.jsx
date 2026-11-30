@@ -68,20 +68,6 @@ export function GaussianChart({ t, score, maxScore = 10000, mean = 5400, stdDev 
             <stop offset="65%" stopColor="#0EA5E9" stopOpacity="0.14" />
             <stop offset="100%" stopColor="#0EA5E9" stopOpacity="0.01" />
           </linearGradient>
-          <filter id="gauss-glow" x="-15%" y="-15%" width="130%" height="130%">
-            <feGaussianBlur stdDeviation="3.2" result="blur" />
-            <feMerge>
-              <feMergeNode in="blur" />
-              <feMergeNode in="SourceGraphic" />
-            </feMerge>
-          </filter>
-          <filter id="pin-glow" x="-60%" y="-60%" width="220%" height="220%">
-            <feGaussianBlur stdDeviation="4" result="blur" />
-            <feMerge>
-              <feMergeNode in="blur" />
-              <feMergeNode in="SourceGraphic" />
-            </feMerge>
-          </filter>
         </defs>
 
         {/* Faint ambient starry dots */}
@@ -105,15 +91,22 @@ export function GaussianChart({ t, score, maxScore = 10000, mean = 5400, stdDev 
           opacity="0.32"
         />
 
-        {/* Shaded bell curve fill + glowing cyan curve */}
+        {/* Shaded bell curve fill + fast layered neon glow stroke (zero feGaussianBlur CPU cost) */}
         <path d={areaPath} fill="url(#gauss-area-grad)" />
+        <path
+          d={linePath}
+          fill="none"
+          stroke="#38BDF8"
+          strokeWidth="9"
+          strokeLinecap="round"
+          opacity="0.22"
+        />
         <path
           d={linePath}
           fill="none"
           stroke="#4CE0F5"
           strokeWidth="3.5"
           strokeLinecap="round"
-          filter="url(#gauss-glow)"
         />
 
         {/* Baseline axis */}
@@ -141,7 +134,17 @@ export function GaussianChart({ t, score, maxScore = 10000, mean = 5400, stdDev 
           );
         })}
 
-        {/* User Marker Line + Glowing Pink Dot + YOU label */}
+        {/* User Marker Line + Fast Layered Pink Glow + YOU label */}
+        <line
+          x1={userX}
+          y1={userY}
+          x2={userX}
+          y2={axisY}
+          stroke="#FF3B8D"
+          strokeWidth="9"
+          strokeLinecap="round"
+          opacity="0.24"
+        />
         <line
           x1={userX}
           y1={userY}
@@ -150,8 +153,8 @@ export function GaussianChart({ t, score, maxScore = 10000, mean = 5400, stdDev 
           stroke="#FF3B8D"
           strokeWidth="3.5"
           strokeLinecap="round"
-          filter="url(#pin-glow)"
         />
+        <circle cx={userX} cy={userY} r="13" fill="#FF3B8D" opacity="0.26" />
         <circle
           cx={userX}
           cy={userY}
@@ -159,7 +162,6 @@ export function GaussianChart({ t, score, maxScore = 10000, mean = 5400, stdDev 
           fill="#FF3B8D"
           stroke="#FFF1F6"
           strokeWidth="2.5"
-          filter="url(#pin-glow)"
         />
         <text
           x={userX}

@@ -19,25 +19,44 @@ const arteLiteraturaExtra = require('./extra/arte_literatura_extra');
 const culturaGeneralExtra = require('./extra/cultura_general_extra');
 const bonusPack = require('./extra/bonus_pack');
 
+const historiaP2 = require('./pack2/historia_p2');
+const pcGamingP2 = require('./pack2/pc_gaming_p2');
+const cineSeriesP2 = require('./pack2/cine_series_p2');
+const cienciaP2 = require('./pack2/ciencia_p2');
+const geografiaP2 = require('./pack2/geografia_p2');
+const deportesP2 = require('./pack2/deportes_p2');
+const musicaP2 = require('./pack2/musica_p2');
+const arteLiteraturaP2 = require('./pack2/arte_literatura_p2');
+const culturaGeneralP2 = require('./pack2/cultura_general_p2');
+
 const ALL_QUESTIONS = [
   ...historia,
   ...historiaExtra,
+  ...historiaP2,
   ...pcGaming,
   ...pcGamingExtra,
+  ...pcGamingP2,
   ...cineSeries,
   ...cineSeriesExtra,
+  ...cineSeriesP2,
   ...ciencia,
   ...cienciaExtra,
+  ...cienciaP2,
   ...geografia,
   ...geografiaExtra,
+  ...geografiaP2,
   ...deportes,
   ...deportesExtra,
+  ...deportesP2,
   ...musicaPop,
   ...musicaExtra,
+  ...musicaP2,
   ...arteLiteratura,
   ...arteLiteraturaExtra,
+  ...arteLiteraturaP2,
   ...culturaGeneral,
   ...culturaGeneralExtra,
+  ...culturaGeneralP2,
   ...bonusPack,
 ];
 

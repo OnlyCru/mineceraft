@@ -3,7 +3,7 @@ import { Trophy, RotateCcw, Home, Crown, Flame, Target } from 'lucide-react';
 import { PlayerAvatar, CategoryMascot } from './Mascots';
 import { sound } from '../utils/sound';
 
-const CONFETTI_PIECES = Array.from({ length: 28 }, (_, i) => ({
+const CONFETTI_PIECES = Array.from({ length: 14 }, (_, i) => ({
   id: i,
   left: (i * 37) % 100,
   delay: (i % 7) * 0.22,
